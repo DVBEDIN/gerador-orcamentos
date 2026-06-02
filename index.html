@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Irmãos Marculina LTDA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Logo no canto superior direito -->
+    <img src="logo.png" alt="Logo Chapeação Irmãos Marculina" class="logo">
+
+    <!-- Cabeçalho da Empresa -->
+    <header class="empresa">
+        <h1>Irmãos Marculina LTDA</h1>
+        <p>CNPJ: 08.744.235/0001-08</p>
+        <p>Telefone: (54) 3443-6334</p>
+        <p>Endereço: Rua Elias Scalco, 137</p>
+        <p>Guaporé-RS</p>
+    </header>
+
+    <!-- Dados do Cliente -->
+    <section class="cliente">
+        <h2>Dados</h2>
+
+        <div class="form-grid">
+            <div class="input-group">
+                <label class="print-label">Nome:</label>
+                <input type="text" placeholder="Nome do Cliente" id="clienteNome" oninput="primeiraLetraMaiuscula(this)">
+            </div>
+            <div class="input-group">
+                <label class="print-label">Data:</label>
+                <input type="date" id="dataOrcamento">
+            </div>
+            <div class="input-group">
+                <label class="print-label">Telefone:</label>
+                <input type="text" placeholder="Telefone" id="clienteTelefone" oninput="mascaraTelefone(this)">
+            </div>
+            <div class="input-group">
+                <label class="print-label">Endereço:</label>
+                <input type="text" placeholder="Endereço" id="clienteEndereco" oninput="primeiraLetraMaiuscula(this)">
+            </div>
+            <div class="input-group">
+                <label class="print-label">Veículo:</label>
+                <input type="text" placeholder="Veículo" id="veiculo" oninput="primeiraLetraMaiuscula(this)">
+            </div>
+            <div class="input-group">
+                <label class="print-label">Orçamento nº:</label>
+                <input type="text" placeholder="Número do Orçamento" id="numeroOrcamento">
+            </div>
+        </div>
+    </section>
+
+    <!-- Itens do Orçamento -->
+    <section class="itens">
+        <h2>Itens do Orçamento</h2>
+
+        <table id="tabelaItens">
+            <thead>
+                <tr>
+                    <th>Quantidade</th>
+                    <th>Descrição</th>
+                    <th>Valor Unitário</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <button onclick="adicionarItem()">+ Adicionar Item</button>
+
+        <div class="total-geral">
+            <h3>Total Geral: <span id="totalGeral">0.00</span></h3>
+        </div>
+    </section>
+
+    <div class="acoes">
+    <button class="btn-imprimir" onclick="window.print()">🖨 Imprimir</button>
+</div>
+
+<!-- Biblioteca jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</div>
+
+<!-- Campo de assinatura para impressão -->
+<div class="assinatura">
+    <div class="linha-assinatura"></div>
+    <div class="texto-assinatura">Assinatura</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

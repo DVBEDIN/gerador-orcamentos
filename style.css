@@ -1,0 +1,232 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.logo {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    max-width: 300px;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+h1, h2 {
+    margin-bottom: 10px;
+}
+
+.empresa {
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.print-label {
+    display: none;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 2px;
+}
+
+input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #2c3e50;
+    color: white;
+    padding: 10px;
+    text-align: left;
+    font-weight: 700;
+}
+
+td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+.rs-label {
+    margin-right: 5px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #3498db;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+.btn-excluir {
+    background: #e74c3c !important;
+}
+
+.btn-excluir:hover {
+    background: #c0392b !important;
+}
+
+.btn-imprimir {
+    background: #27ae60 !important;
+}
+
+.btn-imprimir:hover {
+    background: #219150 !important;
+}
+
+.total-geral {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.acoes {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.assinatura {
+    display: none;
+}
+
+/* Modo impressão */
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .acoes,
+    button {
+        display: none !important;
+    }
+
+    .assinatura {
+        display: block;
+        margin-top: 50px;
+        padding-left: 20px;
+        width: 200px;
+    }
+
+    .linha-assinatura {
+        border-bottom: 1px solid #000;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .texto-assinatura {
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .container {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+        position: relative;
+    }
+
+    .logo {
+        position: absolute;
+        top: 50px;
+        right: 10px;
+        max-width: 240px;
+        max-height: 240px;
+    }
+
+    .print-label {
+        display: block;
+    }
+
+    input {
+        border: 1px solid #ccc;
+        padding: 5px;
+        font-size: 12px;
+    }
+
+    /* Cabeçalho da tabela bem escuro e destacado na impressão */
+    table th {
+        background: none !important;       /* sem fundo para não lavar na impressão */
+        color: #000 !important;            /* texto preto forte */
+        font-weight: 900 !important;       /* peso máximo */
+        font-size: 16px !important;        /* um pouco maior */
+        border-bottom: 2px solid #000;     /* linha forte abaixo do cabeçalho */
+    }
+
+    table td {
+        color: #000 !important;            /* garante texto bem escuro nas células */
+        font-size: 12px;
+    }
+
+    .empresa {
+        position: relative;
+        margin-top: 40px;
+    }
+
+    .empresa::before {
+        content: "ORÇAMENTO";
+        display: block;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+    }
+}
+
+.titulo-orcamento {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.titulo-orcamento {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
