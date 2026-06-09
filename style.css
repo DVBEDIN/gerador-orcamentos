@@ -131,8 +131,17 @@ button:hover {
 /* Modo impressão */
 @media print {
 
+    @page {
+        margin: 0;
+        size: auto;
+    }
+
     body {
         background: white;
+        margin: 0;
+        padding: 10px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
     .acoes,
@@ -142,9 +151,10 @@ button:hover {
 
     .assinatura {
         display: block;
-        margin-top: 50px;
+        margin-top: 30px;
         padding-left: 20px;
         width: 200px;
+        page-break-inside: avoid;
     }
 
     .linha-assinatura {
@@ -161,16 +171,18 @@ button:hover {
     .container {
         box-shadow: none;
         border-radius: 0;
-        padding: 0;
+        padding: 10px;
         position: relative;
+        max-width: 100%;
+        page-break-inside: avoid;
     }
 
     .logo {
         position: absolute;
-        top: 50px;
+        top: 30px;
         right: 10px;
-        max-width: 240px;
-        max-height: 240px;
+        max-width: 200px;
+        max-height: 200px;
     }
 
     .print-label {
@@ -185,31 +197,40 @@ button:hover {
 
     /* Cabeçalho da tabela bem escuro e destacado na impressão */
     table th {
-        background: none !important;       /* sem fundo para não lavar na impressão */
-        color: #000 !important;            /* texto preto forte */
-        font-weight: 900 !important;       /* peso máximo */
-        font-size: 16px !important;        /* um pouco maior */
-        border-bottom: 2px solid #000;     /* linha forte abaixo do cabeçalho */
+        background: none !important;
+        color: #000 !important;
+        font-weight: 900 !important;
+        font-size: 14px !important;
+        border-bottom: 2px solid #000;
     }
 
     table td {
-        color: #000 !important;            /* garante texto bem escuro nas células */
+        color: #000 !important;
         font-size: 12px;
+    }
+
+    table {
+        page-break-inside: avoid;
     }
 
     .empresa {
         position: relative;
-        margin-top: 40px;
+        margin-top: 20px;
+        page-break-inside: avoid;
     }
 
     .empresa::before {
         content: "ORÇAMENTO";
         display: block;
         text-align: center;
-        font-size: 28px;
+        font-size: 24px;
         font-weight: 700;
         letter-spacing: 3px;
-        margin-bottom: 20px;
+        margin-bottom: 15px;
+    }
+
+    section {
+        page-break-inside: avoid;
     }
 }
 
