@@ -59,10 +59,69 @@ input {
     font-size: 14px;
 }
 
+textarea {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    resize: none;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    display: block;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.descricao-print {
+    display: none;
+    border-radius: 8px;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
+}
+
+table th:nth-child(1),
+table td:nth-child(1) {
+    width: 30px;
+    text-align: center;
+}
+
+table th:nth-child(2),
+table td:nth-child(2) {
+    width: auto;
+}
+
+table th:nth-child(3),
+table td:nth-child(3) {
+    width: 100px;
+    text-align: right;
+}
+
+table th:nth-child(3) {
+    white-space: nowrap;
+}
+
+table th:nth-child(4),
+table td:nth-child(4) {
+    width: 90px;
+    text-align: right;
+}
+
+table th:nth-child(5),
+table td:nth-child(5) {
+    width: 20px;
+    text-align: center;
+}
+
+.valor-input {
+    text-align: right;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 th {
@@ -193,6 +252,25 @@ button:hover {
         border: 1px solid #ccc;
         padding: 5px;
         font-size: 12px;
+    }
+
+    textarea {
+        display: none !important;
+    }
+
+    .descricao-print {
+        display: block !important;
+        border: 1px solid #ccc;
+        padding: 5px;
+        font-size: 12px;
+        white-space: pre-wrap !important;
+        word-wrap: break-word !important;
+        word-break: break-word !important;
+        width: 100%;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+        overflow: visible !important;
+        height: auto !important;
     }
 
     /* Cabeçalho da tabela bem escuro e destacado na impressão */
